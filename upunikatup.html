@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unikat.na.platnu - UP</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+<style>
+/* ----- Osnovni reset ----- */
+* { box-sizing: border-box; margin:0; padding:0; }
+body { 
+    font-family: 'Roboto', sans-serif; 
+    background: linear-gradient(135deg, #fff8f0, #ffe5d4, #ffd8b1);
+    animation: gradientAnim 10s ease infinite;
+    text-align: center;
+    overflow-x: hidden;
+}
+@keyframes gradientAnim {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+header {
+    padding: 30px 20px;
+}
+header img.logo {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffa45c;
+    transition: transform 0.3s;
+}
+header img.logo:hover { transform: scale(1.1); }
+header h1 {
+    margin-top: 15px;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #ff8c3b;
+}
+
+/* ----- Navigacija ----- */
+nav {
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+nav a {
+    display: block;
+    width: 85%;
+    max-width: 300px;
+    text-decoration: none;
+    color: white;
+    background-color: #ffa45c;
+    padding: 12px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+}
+nav a:hover {
+    background: #ff8c3b;
+    transform: translateY(-3px);
+}
+
+/* ----- Sekcije ----- */
+section {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: auto;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+section.visible { opacity: 1; transform: translateY(0); }
+section h2 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 20px; color: #ff8c3b; }
+section p { font-size: 16px; margin-bottom: 20px; }
+
+/* ----- Kartice galerije ----- */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+.card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+    width: 250px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card img {
+    width: 100%;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+.card img:hover { transform: scale(1.05); }
+.card h3 { margin: 15px 10px; font-size: 20px; color: #ff8c3b; }
+
+/* ----- Slider za najprodavanije ----- */
+.slider {
+    position: relative;
+    width: 90%;
+    max-width: 800px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+.slide {
+    min-width: 100%;
+}
+.slide img {
+    width: 100%;
+    display: block;
+}
+
+/* ----- Footer ----- */
+footer {
+    margin: 40px 0 20px 0;
+    font-size: 14px;
+    color: #555;
+}
+.socials a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #ff8c3b;
+    font-size: 20px;
+    transition: color 0.3s;
+}
+.socials a:hover { color: #ffa45c; }
+
+/* ----- Lightbox ----- */
+#lightbox {
+    position: fixed;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    top:0; left:0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+}
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <img src="logo.jpg" alt="UP Logo" class="logo">
+    <h1>Unikat.na.platnu</h1>
+</header>
+
+<nav>
+    <a href="#welcome">Dobrodošlica</a>
+    <a href="#about">O meni</a>
+    <a href="#info">Informacije</a>
+    <a href="#works">Dostupni radovi</a>
+    <a href="#bestsellers">Najprodavaniji</a>
+    <a href="#notebooks">Bilježnici</a>
+</nav>
+
+<section id="welcome">
+    <h2>Dobrodošlica</h2>
+    <p>Dobrodošli na Unikat.na.platnu! Ovdje ćete pronaći rukom rađene umjetničke radove i bilježnike. 💛 Sve dodatne informacije možete pronaaći u naglasku "info" koji se nalazi na profilu. :) </p>
+</section>
+
+<section id="about">
+    <h2>O meni</h2>
+    <p>Ja sam Unikat.na.platnu (UP) i izrađujem unikatne umjetničke radove na platnu i bilježnike.</p>
+	<p>Kroz svaki potez kista pokušavam uhvatiti ljepotu i emociju trenutka. Moji radovi odraz su mojih misli, osjećaja i svijeta koji me okružuje. Crtanjem se bavim od malih nogu, a također i pisanjem – kada se ta dva spoje, nastaje nešto posebno.</p>
+    <p>Trenutno radim na ilustracijama za dvije knjige koje su u izradi, gdje izražavam svoj autorski pristup, ali i doprinos jedne od autorica.</p>
+</section>
+
+<section id="info">
+    <h2>Informacije</h2>
+    <p>Za narudžbe i dodatne informacije, pišite u DM dok ne oformim zvaničan mail. </p>
+</section>
+
+<section id="works">
+    <h2>Najprodavaniji radovi</h2>
+    <div class="gallery">
+        <div class="card"><img src="ovaj.jpg" alt="Rad 1"><h3>Džennet je pod majčinim nogama</h3></div>
+        <div class="card"><img src="cvijet.jpg" alt="Rad 2"><h3>Cvijet Srebrenice</h3></div>
+        <div class="card"><img src="ruza.jpg" alt="Rad 3"><h3>Masdžid an-Nabawi</h3></div>
+		<div class="card"><img src="sunce.jpg" alt="Rad 3"><h3>Ajeti iz Kur'ana</h3></div>
+		<div class="card"><img src="crna.jpg" alt="Rad 3"><h3>Natpis sa Kisve</h3></div>
+		<div class="card"><img src="lov.jpg" alt="Rad 3"><h3>Ljubav u ime Allaha</h3></div>
+		<div class="card"><img src="sareno.jpg" alt="Rad 3"><h3>Kaligrafske slike ispunjene bojama</h3></div>
+    </div>
+</section>
+
+<section id="bestsellers">
+    <h2>Dostupni radovi</h2>
+    <div class="slider" id="slider">
+        <div class="slides">
+            <div class="slide"><img src="kadifica.jpg" alt="Rad 1"></div>
+            <div class="slide"><img src="azurno.jpg" alt="Rad 2"></div>
+            <div class="slide"><img src="nature.jpg" alt="Rad 3"></div>
+			<div class="slide"><img src="pejzaz.jpg" alt="Rad 4"></div>
+			<div class="slide"><img src="ptica.jpg" alt="Rad 5"></div>
+			<div class="slide"><img src="kaligraf.jpg" alt="Rad 6"></div>
+			<div class="slide"><img src="sabr.jpg" alt="Rad 7"></div>
+        </div>
+    </div>
+</section>
+
+<section id="notebooks">
+    <h2>Bilježnici</h2>
+    <div class="gallery">
+        <div class="card"><img src="biljeznik1.jpg" alt="Bilježnik 1"><h3>Bilježnik 1</h3></div>
+    </div>
+</section>
+
+<footer>
+    <div class="socials">
+        <a href="https://instagram.com/unikat.na.platnu" target="_blank">IG</a>
+    </div>
+    &copy; 2025 Unikat.na.platnu | UP
+</footer>
+
+<!-- Lightbox za slike -->
+<div id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="">
+</div>
+
+<script>
+// Fade-in animacije sekcija
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () => {
+    sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100){
+            section.classList.add('visible');
+        }
+    });
+});
+
+// Slider funkcija
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+function showSlide(index){
+    const slidesContainer = document.querySelector('.slides');
+    if(index >= slides.length) currentSlide = 0;
+    else if(index < 0) currentSlide = slides.length -1;
+    else currentSlide = index;
+    slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+}
+setInterval(()=>{ showSlide(currentSlide+1); }, 4000);
+
+// Lightbox funkcija
+const galleryImgs = document.querySelectorAll('.gallery img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+galleryImgs.forEach(img => {
+    img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+    });
+});
+</script>
+
+</body>
+</html>
